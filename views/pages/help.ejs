@@ -1,0 +1,34 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-header page-header--help">
+  <div class="container">
+    <div class="page-header__eyebrow">Help Center</div>
+    <h1>AcmeCloud documentation</h1>
+    <p class="page-header__lede">
+      Browse articles by product area. Can't find something?
+      <a href="#" onclick="return false">Submit a support request</a> — response times vary.
+    </p>
+    <!-- Intentionally no search box. The demo point is that customers can't self-serve. -->
+  </div>
+</section>
+
+<section class="help-hub">
+  <div class="container">
+    <% articles.forEach(function(area) { %>
+      <section class="help-area-card">
+        <header>
+          <h2><a href="/help/<%= area.slug %>"><%= area.title %></a></h2>
+          <p><%= area.blurb %></p>
+        </header>
+        <ul class="help-area-card__articles">
+          <% area.articles.forEach(function(article) { %>
+            <li><a href="/help/<%= area.slug %>/<%= article.slug %>"><%= article.title %></a></li>
+          <% }); %>
+        </ul>
+      </section>
+    <% }); %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

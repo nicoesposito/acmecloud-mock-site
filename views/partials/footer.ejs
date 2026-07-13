@@ -1,0 +1,27 @@
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>AcmeCloud B.V. · Herengracht 182, 1016 BR Amsterdam</span>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/product">Product</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/help">Help</a>
+        <a href="#">Status</a>
+        <a href="#">Security</a>
+        <a href="#">Privacy</a>
+      </nav>
+      <div class="site-footer__meta">&copy; <%= new Date().getFullYear() %> AcmeCloud. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Server-injected PLuG config. The ONLY place PLuG identity data enters
+       the browser. Next session, sessionToken gets added here server-side. -->
+  <script>
+    window.__PLUG_CONFIG__ = <%- JSON.stringify(plugConfig) %>;
+  </script>
+  <script src="/assets/plug.js"></script>
+</body>
+</html>

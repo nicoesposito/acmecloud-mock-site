@@ -1,0 +1,55 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-header page-header--help">
+  <div class="container">
+    <div class="page-header__eyebrow">
+      <a href="/help">Help Center</a> · <a href="/help/<%= area.slug %>"><%= area.title %></a>
+    </div>
+    <h1><%= article.title %></h1>
+    <p class="page-header__lede">Updated recently. Estimated reading time: 2 minutes.</p>
+  </div>
+</section>
+
+<section class="article">
+  <div class="container article__inner">
+    <article class="article__body">
+      <p>
+        This article covers <strong><%= article.title.toLowerCase() %></strong> in AcmeCloud.
+        The information below applies to Growth and Enterprise plans; Starter customers
+        should refer to the relevant plan-specific guidance where indicated.
+      </p>
+      <h2>Overview</h2>
+      <p>
+        For a full description of the underlying behaviour, see the related articles in
+        the <a href="/help/<%= area.slug %>"><%= area.title %></a> section. This
+        page provides a high-level overview; deeper reference material is documented
+        elsewhere in the Help Center.
+      </p>
+      <h2>Before you begin</h2>
+      <p>
+        Ensure you have the necessary permissions in your AcmeCloud workspace and that
+        any relevant integrations are enabled. Some steps may require administrator access.
+      </p>
+      <h2>Steps</h2>
+      <ol>
+        <li>Open the relevant section of the AcmeCloud dashboard.</li>
+        <li>Follow the configuration prompts specific to your workspace.</li>
+        <li>Verify the change has been applied by reviewing the audit log.</li>
+      </ol>
+      <h2>Related articles</h2>
+      <ul>
+        <% area.articles.filter(a => a.slug !== article.slug).slice(0, 4).forEach(function(a) { %>
+          <li><a href="/help/<%= area.slug %>/<%= a.slug %>"><%= a.title %></a></li>
+        <% }); %>
+      </ul>
+    </article>
+    <aside class="article__aside">
+      <h3>Still need help?</h3>
+      <p>Our support team responds to most requests within 2 business days.</p>
+      <a href="#" onclick="return false" class="btn btn--ghost">Submit a request</a>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

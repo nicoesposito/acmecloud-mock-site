@@ -1,0 +1,54 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <div class="page-header__eyebrow">Pricing</div>
+    <h1>Simple, seat-plus-usage pricing.</h1>
+    <p class="page-header__lede">Every plan includes all four product areas. Pay for what you actually use.</p>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container pricing__grid">
+    <article class="pricing-card">
+      <h2>Starter</h2>
+      <div class="pricing-card__price">€49<span>/mo</span></div>
+      <p class="pricing-card__lede">For teams just getting started with B2B billing and auth.</p>
+      <ul>
+        <li>Up to 10 users</li>
+        <li>SAML SSO, basic RBAC</li>
+        <li>Standard integrations</li>
+        <li>Community support</li>
+      </ul>
+      <a href="#" class="btn btn--ghost btn--block">Start free trial</a>
+    </article>
+    <article class="pricing-card pricing-card--featured">
+      <div class="pricing-card__badge">Most popular</div>
+      <h2>Growth</h2>
+      <div class="pricing-card__price">€299<span>/mo</span></div>
+      <p class="pricing-card__lede">For scaling B2B SaaS teams closing mid-market.</p>
+      <ul>
+        <li>Up to 100 users</li>
+        <li>SCIM, custom roles, audit log</li>
+        <li>All integrations + webhooks</li>
+        <li>8×5 email support</li>
+      </ul>
+      <a href="#" class="btn btn--primary btn--block">Start free trial</a>
+    </article>
+    <article class="pricing-card">
+      <h2>Enterprise</h2>
+      <div class="pricing-card__price">Custom</div>
+      <p class="pricing-card__lede">For companies with procurement, compliance, and DPA needs.</p>
+      <ul>
+        <li>Unlimited users</li>
+        <li>Advanced security &amp; compliance</li>
+        <li>Dedicated success manager</li>
+        <li>24×7 support with SLA</li>
+      </ul>
+      <a href="#" class="btn btn--ghost btn--block">Talk to sales</a>
+    </article>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

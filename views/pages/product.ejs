@@ -1,0 +1,77 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <div class="page-header__eyebrow">Product</div>
+    <h1>One platform. Four product surfaces you were going to build anyway.</h1>
+    <p class="page-header__lede">
+      Every AcmeCloud plan includes all four surfaces. Turn them on as you
+      grow — no separate contracts, no separate invoices.
+    </p>
+  </div>
+</section>
+
+<section class="product-areas">
+  <div class="container">
+    <article class="product-area">
+      <h2>Auth &amp; Access</h2>
+      <p>
+        SAML 2.0 SSO with the identity providers your enterprise buyers already
+        use. SCIM 2.0 for automated provisioning and de-provisioning. Fine-grained
+        role-based access with custom roles per workspace. API keys with
+        per-scope permissions and one-click rotation.
+      </p>
+      <ul class="product-area__list">
+        <li>SAML SSO, SCIM 2.0, OIDC</li>
+        <li>Custom roles &amp; permission sets</li>
+        <li>API keys with scoped access</li>
+        <li>Enforced MFA, IP allowlists, session policies</li>
+      </ul>
+    </article>
+    <article class="product-area">
+      <h2>Billing &amp; Subscriptions</h2>
+      <p>
+        Metered, seat-based, and hybrid plans out of the box. EU-VAT-compliant
+        invoicing, mid-cycle proration, dunning workflows, and Stripe / Adyen /
+        GoCardless behind a single billing API.
+      </p>
+      <ul class="product-area__list">
+        <li>Metered &amp; seat-based plans</li>
+        <li>VAT / GST / sales tax handling</li>
+        <li>Dunning, retries, and revenue recovery</li>
+        <li>Stripe, Adyen, and GoCardless connectors</li>
+      </ul>
+    </article>
+    <article class="product-area">
+      <h2>Integrations</h2>
+      <p>
+        Bidirectional Salesforce and HubSpot sync, Slack alert routing, outbound
+        webhooks with delivery guarantees, and a documented REST API with SDKs
+        for Node, Python, Go, and Ruby.
+      </p>
+      <ul class="product-area__list">
+        <li>Salesforce &amp; HubSpot two-way sync</li>
+        <li>Slack, Microsoft Teams, PagerDuty alerts</li>
+        <li>Outbound webhooks with retries</li>
+        <li>REST API + first-party SDKs</li>
+      </ul>
+    </article>
+    <article class="product-area">
+      <h2>Reporting</h2>
+      <p>
+        Prebuilt dashboards for retention, expansion, and product usage.
+        Scheduled email reports, CSV export, and an embed API so you can put
+        the same dashboards inside your own product.
+      </p>
+      <ul class="product-area__list">
+        <li>Prebuilt dashboards for retention &amp; expansion</li>
+        <li>Scheduled email reports</li>
+        <li>CSV exports and BigQuery / Snowflake sync</li>
+        <li>Embedded analytics with signed URLs</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

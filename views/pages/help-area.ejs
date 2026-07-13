@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-header page-header--help">
+  <div class="container">
+    <div class="page-header__eyebrow"><a href="/help">Help Center</a> · <%= area.title %></div>
+    <h1><%= area.title %></h1>
+    <p class="page-header__lede"><%= area.blurb %></p>
+  </div>
+</section>
+
+<section class="help-area-detail">
+  <div class="container">
+    <ul class="help-area-detail__list">
+      <% area.articles.forEach(function(article) { %>
+        <li>
+          <a href="/help/<%= area.slug %>/<%= article.slug %>">
+            <span class="help-area-detail__title"><%= article.title %></span>
+            <span class="help-area-detail__meta">Updated recently · 2 min read</span>
+          </a>
+        </li>
+      <% }); %>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

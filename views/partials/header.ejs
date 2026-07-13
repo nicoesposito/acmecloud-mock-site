@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="AcmeCloud home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">AcmeCloud</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/product" class="<%= currentPath.startsWith('/product') ? 'is-active' : '' %>">Product</a>
+      <a href="/pricing" class="<%= currentPath.startsWith('/pricing') ? 'is-active' : '' %>">Pricing</a>
+      <a href="/help" class="<%= currentPath.startsWith('/help') ? 'is-active' : '' %>">Help</a>
+    </nav>
+    <div class="site-header__cta">
+      <!-- Placeholder for verified-identity session. Wired to /api/session; today always shows "Log in". -->
+      <button type="button" id="login-btn" class="btn btn--ghost" data-role="login">Log in</button>
+      <a href="#" class="btn btn--primary">Start free trial</a>
+    </div>
+  </div>
+</header>
+<main class="site-main">
