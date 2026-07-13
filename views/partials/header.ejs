@@ -10,8 +10,14 @@
       <a href="/help" class="<%= currentPath.startsWith('/help') ? 'is-active' : '' %>">Help</a>
     </nav>
     <div class="site-header__cta">
-      <!-- Placeholder for verified-identity session. Wired to /api/session; today always shows "Log in". -->
-      <button type="button" id="login-btn" class="btn btn--ghost" data-role="login">Log in</button>
+      <% if (currentUser) { %>
+        <span class="user-chip">Hi, <%= currentUser.displayName %></span>
+        <form method="post" action="/logout" class="logout-form">
+          <button type="submit">Log out</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn btn--ghost">Log in</a>
+      <% } %>
       <a href="#" class="btn btn--primary">Start free trial</a>
     </div>
   </div>

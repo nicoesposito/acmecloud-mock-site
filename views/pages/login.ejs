@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <div class="page-header__eyebrow">Demo login</div>
+    <h1>Log in to AcmeCloud</h1>
+    <p class="page-header__lede">
+      This is a mock login — no password required. Pick a demo identity and
+      you'll be signed in as that user for the DevRev PLuG widget.
+    </p>
+  </div>
+</section>
+
+<div class="container login-page">
+  <% if (error) { %>
+    <div class="form-error" role="alert"><%= error %></div>
+  <% } %>
+  <form method="post" action="/login" class="login-form">
+    <fieldset class="login-form__users">
+      <legend class="login-form__legend">Demo users</legend>
+      <% demoUsers.forEach(function (u, i) { %>
+        <label class="login-form__option">
+          <input type="radio" name="user_ref" value="<%= u.ref %>" <%= i === 0 ? 'checked' : '' %> />
+          <span>
+            <span class="login-form__option-name"><%= u.displayName %></span>
+            <span class="login-form__option-email"><%= u.email %></span>
+          </span>
+        </label>
+      <% }); %>
+    </fieldset>
+    <button type="submit" class="btn btn--primary btn--lg">Log in</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

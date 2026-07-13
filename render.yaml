@@ -8,5 +8,9 @@ services:
     envVars:
       - key: DEVREV_PLUG_APP_ID
         sync: false
+      - key: DEVREV_PLUG_AAT
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
       - key: NODE_ENV
         value: production

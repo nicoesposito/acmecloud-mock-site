@@ -1,14 +1,13 @@
 /**
  * Single point of contact with the DevRev PLuG SDK.
  *
- * TODAY (anonymous): reads app_id from window.__PLUG_CONFIG__ (server-injected)
+ * Reads window.__PLUG_CONFIG__ (server-injected in views/partials/footer.ejs)
  * and calls plugSDK.init once per page load. Nothing else on the site touches
  * plugSDK.
  *
- * NEXT SESSION (verified identity): the server will populate
- * window.__PLUG_CONFIG__.sessionToken when the user has an active fake-login
- * session. When present, we pass it into plugSDK.init as `session_token` and
- * PLuG identifies the visitor. No changes needed anywhere else in the app.
+ * When the user is logged in, the server includes a `sessionToken` in the
+ * config — we pass it as `session_token` and the visitor is identified to
+ * DevRev. When absent, the widget runs anonymously.
  *
  * Docs: https://developer.devrev.ai/public/sdks/web/installation
  *       https://developer.devrev.ai/public/sdks/web/user-identity
@@ -37,30 +36,11 @@
     }
   }
 
-  // plug.js is loaded synchronously in the <head>, but be defensive: if it
-  // hasn't defined window.plugSDK yet, wait one tick.
+  // The vendor script is loaded synchronously in the <head>; be defensive in
+  // case it hasn't defined window.plugSDK yet.
   if (window.plugSDK) {
     initPlug();
   } else {
     window.addEventListener('load', initPlug, { once: true });
   }
-
-  // Placeholder wiring for the "Log in" nav button. Today: prompts the user
-  // that login is coming soon. Next session: this becomes a real redirect to
-  // a fake login page that sets a signed session cookie.
-  document.addEventListener('DOMContentLoaded', function () {
-    var loginBtn = document.querySelector('[data-role="login"]');
-    if (!loginBtn) return;
-    loginBtn.addEventListener('click', function () {
-      // Ping the session endpoint so the seam is visible in devtools during the demo.
-      fetch('/api/session', { credentials: 'same-origin' })
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          if (!data.authenticated) {
-            alert("Sign-in isn't wired up in this build — but the PLuG widget below is. Try it out.");
-          }
-        })
-        .catch(function () { /* ignore */ });
-    });
-  });
 })();
